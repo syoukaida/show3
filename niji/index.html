@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+    <title>！制作中！にじさんじオリジナル曲検索</title>
+  <link rel="stylesheet" href="../css/style2.css">
+    </head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+         <div class="logo"><h1><a href="/niji/">にじさんじ 非公式ファンサイト</a></h1></div>
+      <div class="cta-group">
+        <a href="../" class="cta-button">甲斐田晴 楽曲詳細検索「甲斐田の曲を紹介だ！」</a>
+        <a href="https://www.nijisanji.jp/" class="cta-button1 ext-link2" target="_blank" rel="noopener noreferrer">にじさんじとは？</a>
+        </div>
+    </div>
+</header>
+ <section class="hero">
+  <picture>
+    <img id="hero-pc" src="../images/kari.png" alt="仮画像">
+  </picture>
+</section>
+  
+<section class="main">
+
+<p class="tiisaku"> <a href="../" class="in-link">甲斐田晴 楽曲詳細検索「甲斐田の曲を紹介だ！」</a>と似た要領でにじさんじ全体のオリジナル曲検索機能を作りたいと考えています<br>
+  
+  追加してほしい曲、漏れ抜け誤り、ご意見ご感想があれば<a href="https://t.co/gR2vWFgzhb" class="ext-link" target="_blank" rel="noopener noreferrer">マシュマロ</a>で教えていただけると非常に助かります
+  <BR></p>
+ <p class="tiisaku"> ・現在の想定<BR>
+  ①ライバーが歌唱しているものを対象とする（例：弦月作曲のボカロ歌唱曲、美夜子作詞の電音部提供曲は対象外）<BR>
+  ②公式チャンネルかつ楽曲単体でYoutubeで聞ける状態のものを優先（例：倉持の「米系の食べ物」は本人チャンネルにショートがあるが、卯月コウの「鍋ラップ」は公式切り抜きがおそらく無い）<BR>
+  ③卒業済みライバーの楽曲については、現在も視聴が可能・容易なもののみを対象とする予定（例：ういはの「夢に向かって前ならえ！」はMVが公開されている）
+  </p>
+  
+
+</p> 
+
+  <div class="filter-group"> 
+    <h2>ライバーを選択 <span class="hint">? <span class="hint-text">・愛称や職業、ユニット名でも検索可<BR>・例：「葛葉」「叶」を選択時<Br>「選んだ全員」の場合、ChroNoiRもゲマズもVACHSSも表示対象<BR>「このメンバーのみ」の場合、ChroNoiRのみ表示対象<BR>「いずれか」の場合、ユニット曲に加え葛葉ソロや叶ソロも表示対象<BR></span></span></h2>
+        <div class="search-container">
+            <div id="selected-tags" class="tags-area"></div>
+            <input type="text" name="q_search_random_99" id="l-search-box" placeholder="ライバー名を選択・入力..." 
+       autocomplete="one-time-code" 
+       autocorrect="off" 
+       autocapitalize="off" 
+       spellcheck="false">
+            <div id="suggestions" class="suggestions"></div>
+        </div>
+  <div class="unit-mini">
+  <button id="liverClearAll">ライバー選択を全解除</button>
+</div>
+    <div class="search-mode-selector">
+    <button type="button" class="mode-btn active" data-mode="and" onclick="setSearchMode('and')">選んだ全員を含む</button>
+    <button type="button" class="mode-btn" data-mode="exact" onclick="setSearchMode('exact')">このメンバーのみ</button>
+    <button type="button" class="mode-btn" data-mode="or" onclick="setSearchMode('or')">いずれかを含む</button>
+</div>
+        <div id="result-info">データを読み込み中...</div>
+    </div> 
+
+    <div class="filter-group"> 
+        <h2>曲の印象 <span class="hint">? <span class="hint-text">・複数選択可（AND検索）<br>・「曲の印象」選択時は関連度順で表示</span></span></h2>
+      <p class="deka">！！！！未実装の機能(今後追加予定)！！！！<br></P>
+      <p class="tiisaku">曲数をある程度増やせたら、印象値の設定に取り掛かる予定です。（機能したら<a href="../" class="in-link">こんな感じ（甲斐田の楽曲検索）</a>です）
+        <BR>もしよければ、あなたの好きな曲について、こちらの<a href="https://docs.google.com/forms/d/e/1FAIpQLSe1PBOFeYo3dbdkWf5i9x0wyB-UlqB4HULnyMOSVnzcMkPlZw/viewform?usp=header" class="ext-link" target="_blank" rel="noopener noreferrer">フォーム</a>で「どんな印象の曲か」を教えてください！！</p>
+        <div id="featureGrid" class="feature-grid"></div>  
+      <div class="unit-mini">
+  <button id="featureRandom2">ランダムに2つ</button>
+  <button id="featureClearAll">全解除</button>
+</div>
+    </div>  
+<div class="filter-group">  
+<h2>歌唱ライバー<span class="hint">
+    ?
+    <span class="hint-text">
+      ・複数選択可（OR検索）<br>
+      ・性別暫定取り扱い　男女両方：緑仙でびるんメリー　男：ベル弦月　女：魔使蝸堂<BR>
+    </span></h2>  
+<!-- 通常ユニット -->
+<div id="unitButtons" class="group"></div> 
+  <div class="unit-mini">
+  <button id="unitSelectAll">全選択</button>
+  <button id="unitClearAll">全解除</button>
+</div>
+ <div id="optionButtons" class="group option-group"></div> 
+</div>
+    <div class="filter-group">
+        <h2>楽曲情報 <span class="hint">? <span class="hint-text">・複数選択可（AND検索）</span></span></h2>
+      <p class="tiisaku">誤りや更新漏れ（特にダンス曲、コーレス曲、カラオケ配信状況）については<a href="https://t.co/gR2vWFgzhb" class="ext-link" target="_blank" rel="noopener noreferrer">マシュマロ</a>へお願いします<BR></P>
+        <div id="mediaButtons" class="group"></div>
+    </div>
+      
+    <div class="footer-controls">
+        <div class="controls-inner">
+            <div id="countTop">RESULT: <span class="count-num">0</span> SONGS FOUND</div>
+            <div id="generate">   
+                <div class="button-group">
+                    <button id="showBtn">結果を表示<span class="showBtn-hint"></span></button>
+                    <button id="resetBtn"><ruby>最初<rt>いち</rt></ruby>から</button>
+                </div>
+            </div>
+        </div>  
+    </div>    
+ 
+    <div class="sort-group">
+        <button class="sortBtn active" data-sort="random">ランダム</button>
+        <button class="sortBtn" data-sort="date">公開日順</button>
+        <button class="sortBtn" data-sort="relevance">印象関連度順</button>
+    </div>  
+
+    <div id="cards"></div>
+</section>
+
+<script>
+// --- 設定 ---
+const LIVER_CSV_URL = "liver1231.csv";
+const SONG_CSV_URL  = "song0607.csv";
+
+// --- 状態管理 ---
+let liverMaster = [];
+let allSongs = [];
+let selectedLivers = [];
+let selectedUnits = new Set();
+let showExternal = true; // 「外部」曲を表示するか
+let showCover = false;    // 「箱内カバー」を表示するか
+let selectedMedia = new Set(); 
+let selectedFeatures = new Set();
+let currentSort = "random";
+let searchMode = 'and';
+
+const input = document.getElementById('l-search-box');
+const suggContainer = document.getElementById('suggestions');
+const tagsArea = document.getElementById('selected-tags');
+const resultInfo = document.getElementById('result-info');
+const cardsContainer = document.getElementById('cards');
+
+// --- タグ定義 ---
+const mediaTags = ["MV公開","全体曲","踊ろう！","ライバー自身が制作（作曲・イラスト等）","デジタルリリース","フィジカルCDリリース","独特なコーレス","カラオケ（DAM）","カラオケ（JOYSOUND）"];
+const featureTags = ["疾走感","しっとり・チル","温かい・優しい",
+                     "盛り上がる","熱い・パワフル","ワイルド・攻撃的",
+                     "ポップな","明るい・キラキラ","ハッピー・ポジティブ",
+                     "可愛い","エモーショナル","セクシー・色気がある",
+                     "爽やか","クール・かっこいい","オシャレ・スタイリッシュ",
+                     "透明感","神秘的・幻想的","壮大・ドラマチック",
+                     "シリアス・ダーク","アンニュイ・ネガティブ","クセが強い・ユニーク"];
+const units = ["男性ソロ","男性ユニット","女性ソロ","女性ユニット","男女混合"];
+const displayOptions = [
+    { id: "external", label: "外部コラボを含める" },
+    { id: "cover", label: "箱内カバーを含める" }
+];
+  
+  
+// --- 初期化 ---
+async function initialize() {
+  const input = document.getElementById('l-search-box');
+    const resultInfo = document.getElementById('result-info');
+
+    input.placeholder = "データを読み込み中...";
+    input.disabled = true;
+    resultInfo.style.display = "none"; //
+  
+    try {
+        const [lRes, sRes] = await Promise.all([fetch(LIVER_CSV_URL), fetch(SONG_CSV_URL)]);
+        const lText = await lRes.text();
+        const sText = await sRes.text();
+
+        // ライバーマスターの読み込み
+       liverMaster = parseCSV(lText).map(row => ({
+    name: row["名前"] ? row["名前"].trim() : "", 
+    kana: row["読み"] ? row["読み"].trim() : "",
+         fullKana: row["完全読み"] ? row["完全読み"].trim() : "",
+         unitKana: row["ユニット読み"] ? row["ユニット読み"].trim() : "",
+         VtL: row["VtL"] || "",
+         isGraduated: row["卒業"] === "TRUE",
+    // CSVのカラム名と変数を紐付け
+    lColorL: row["淡いライバーカラー"] || "#f0f0f0",
+    lColorD: row["濃いライバーカラー"] || "#2b5797",
+    lColorS: row["超濃いライバーカラー"] || "#2b5797", 
+    lColorG: row["グラデライバーカラー"] || "#2b5797",
+    lColorW: row["枠ライバーカラー"] || "#2b5797",
+    sColorL: row["はてなサブカラー"] || "#e0e0e0",
+    sColorP: row["プルダウンサブカラー"] || "#e0e0e0",     
+    sColorD: row["線サブカラー"] || "#666666",
+    lText: row["ライバー文字色"] || "#ffffff",
+    gText: row["グラデ文字色"] || "#ffffff",
+    sText: row["サブ文字色"] || "#ffffff"
+}));
+
+        allSongs = parseCSV(sText);
+        
+// --- initialize関数の中 ---
+
+// 1. 通常ユニットボタン生成
+    createButtons(units, "unitButtons", selectedUnits);
+
+    // 2. 外部・カバースイッチの生成
+    const optionContainer = document.getElementById("optionButtons");
+    optionContainer.innerHTML = ""; // 初期化
+    displayOptions.forEach(opt => {
+        const btn = document.createElement("div");
+        btn.textContent = opt.label;
+        btn.className = "toggle";
+        
+        // 初期状態の反映（外部ON、カバーOFF）
+        if (opt.id === "external" && showExternal) btn.classList.add("active");
+        if (opt.id === "cover" && showCover) btn.classList.add("active");
+
+        btn.onclick = () => {
+            if (opt.id === "external") showExternal = !showExternal;
+            if (opt.id === "cover") showCover = !showCover;
+            
+            btn.classList.toggle("active");
+            updateCount();
+        };
+        optionContainer.appendChild(btn);
+    });
+      
+        createButtons(mediaTags, "mediaButtons", selectedMedia); 
+        createButtons(featureTags, "featureGrid", selectedFeatures);
+      
+      
+input.placeholder = "ライバー名を選択・入力...";
+        input.disabled = false;
+
+        updateCount();
+    } catch (e) {
+        console.error(e);
+        // ★ 3. 失敗時
+        input.placeholder = "データの読み込みに失敗しました。";
+    }
+  // --- 共通要素取得関数 ---
+// 歌唱ライバー（性別）のボタン
+const getUnitButtons = () => Array.from(document.querySelectorAll("#unitButtons .toggle"));
+// 印象のボタン
+const getFeatureButtons = () => Array.from(document.querySelectorAll("#featureGrid .toggle"));
+
+
+// 【1. ライバー選択の全解除】
+document.getElementById("liverClearAll").onclick = () => {
+    selectedLivers = []; // 配列を空にする
+    updateUI();          // これを呼ぶことでタグの消去とサイトカラーのリセットが走る
+};
+
+
+// 【2. 歌唱ライバー（性別）の全選択】
+document.getElementById("unitSelectAll").onclick = () => {
+    const btns = getUnitButtons();
+    btns.forEach(btn => {
+        const name = btn.textContent;
+        selectedUnits.add(name);
+        btn.classList.add("active");
+    });
+    updateCount();
+};
+
+
+// 【3. 歌唱ライバー（性別）の全解除】
+document.getElementById("unitClearAll").onclick = () => {
+    const btns = getUnitButtons();
+    btns.forEach(btn => {
+        const name = btn.textContent;
+        selectedUnits.delete(name);
+        btn.classList.remove("active");
+    });
+    updateCount();
+};
+
+
+// 【4. 曲の印象のランダム2つ】
+document.getElementById("featureRandom2").onclick = () => {
+    const btns = getFeatureButtons();
+    if (btns.length === 0) return;
+
+    // 一旦リセット
+    selectedFeatures.clear();
+    btns.forEach(b => b.classList.remove("active"));
+
+    // シャッフルして2つ抽出
+    const shuffled = btns.sort(() => 0.5 - Math.random());
+    const selected = shuffled.slice(0, 2);
+    
+    selected.forEach(btn => {
+        const name = btn.textContent;
+        selectedFeatures.add(name);
+        btn.classList.add("active");
+    });
+
+    updateCount();
+    updateRelevanceButton();
+};
+
+
+// 【5. 曲の印象の全解除】
+document.getElementById("featureClearAll").onclick = () => {
+    const btns = getFeatureButtons();
+    btns.forEach(btn => {
+        const name = btn.textContent;
+        selectedFeatures.delete(name);
+        btn.classList.remove("active");
+    });
+    updateCount();
+    updateRelevanceButton();
+};
+}
+
+// --- CSV解析 ---
+function parseCSV(text) {
+    const rows = [];
+    let current = [], value = "", inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (c == '"' && text[i + 1] == '"') { value += '"'; i++; }
+        else if (c == '"') inQuotes = !inQuotes;
+        else if (c == ',' && !inQuotes) { current.push(value); value = ""; }
+        else if ((c == '\n' || c == '\r') && !inQuotes) {
+            if (value || value === "") current.push(value);
+            if (current.length > 0) rows.push(current);
+            current = []; value = "";
+            if (c == '\r' && text[i + 1] == '\n') i++;
+        } else value += c;
+    }
+    if (value || value === "") current.push(value);
+    if (current.length > 0) rows.push(current);
+    const headers = rows[0];
+    return rows.slice(1).map(row => {
+        const obj = {};
+        headers.forEach((h, i) => obj[h.trim()] = row[i] ? row[i].trim() : "");
+        return obj;
+    });
+}
+
+
+// --- 検索・サジェスト ---
+function renderSuggestions(filterText = "") {
+    const val = filterText.trim().toLowerCase();
+    
+    // 文字数制限の判定
+    if (val !== "" && val.length === 1 && !/^[\u4E00-\u9FFF0-9]$/.test(val)) {
+        suggContainer.style.display = 'none';
+        return;
+    }
+  
+    // フィルタリングロジック
+    const matches = liverMaster.filter(l => {
+        if (selectedLivers.includes(l.name)) return false;
+        if (val === "") return true; 
+
+        // 1. 名前自体の前方一致
+        const nameMatch = (l.name || "").toLowerCase().startsWith(val);
+        
+        // 2. 読み（スペース区切り）のどれかに前方一致するか判定
+        // 例: "つきのみと みと mito" -> ["つきのみと", "みと", "mito"] に分解
+        const keywords = (l.kana || "").toLowerCase().split(/\s+/); 
+        const kanaMatch = keywords.some(keyword => keyword.startsWith(val));
+        const fullKanaKeywords = (l.fullKana || "").toLowerCase().split(/\s+/);
+const fullKanaMatch = fullKanaKeywords.some(keyword => keyword === val);
+      const unitKeywords = (l.unitKana || "").toLowerCase().split(/\s+/);
+    const unitMatch = unitKeywords.some(keyword => keyword === val);
+      
+        return nameMatch || kanaMatch|| fullKanaMatch|| unitMatch;
+    });
+
+    suggContainer.innerHTML = '';
+    
+    if (matches.length > 0) {
+        const fragment = document.createDocumentFragment();
+        matches.forEach(m => {
+            const div = document.createElement('div');
+            div.className = 'suggestion-item';
+          if (m.isGraduated) {
+                div.classList.add('is-graduated');
+            }
+            div.textContent = m.name;
+            div.onclick = (e) => {
+                e.stopPropagation();
+                addLiver(m.name); 
+                suggContainer.style.display = 'none'; 
+            };
+            fragment.appendChild(div);
+        });
+        suggContainer.appendChild(fragment);
+        suggContainer.style.display = 'block';
+    } else {
+        suggContainer.style.display = 'none';
+    }
+}
+
+
+function removeLiver(name) {
+    selectedLivers = selectedLivers.filter(l => l !== name);
+    updateUI();
+}
+
+function updateUI() {
+    // --- 1. 選択済みタグの描画 ---
+    tagsArea.innerHTML = selectedLivers.map(name => {
+        const d = liverMaster.find(l => l.name === name);
+        if (!d) return "";
+        return `<span class="tag" style="background-color: ${d.lColorL}; border-color: ${d.lColorD}; color: ${d.lText};">
+                    ${name}
+                    <span class="remove-btn" onclick="removeLiver('${name}')" style="color: ${d.lText};">×</span>
+                </span>`;
+    }).join('');
+
+    const root = document.documentElement;
+    const showBtn = document.getElementById("showBtn");
+
+    // --- 2. サイト全体のカラー連動 ---
+    if (selectedLivers.length > 0) {
+        const d = liverMaster.find(l => l.name === selectedLivers[0]);
+        
+        if (d) {
+            // CSS変数を上書き（選択したライバーの色にする）
+            root.style.setProperty('--c-main-light', d.lColorL);
+            root.style.setProperty('--c-main-dark', d.lColorD);
+          root.style.setProperty('--c-main-darker', d.lColorS);
+          root.style.setProperty('--c-main-gra', d.lColorG);
+          root.style.setProperty('--c-main-waku', d.lColorW);
+            root.style.setProperty('--c-sub-hatena', d.sColorL);
+          root.style.setProperty('--c-sub-pd', d.sColorP);
+            root.style.setProperty('--c-sub-line', d.sColorD);
+            root.style.setProperty('--c-text-liver', d.lText);
+          root.style.setProperty('--c-text-gra', d.gText);
+            root.style.setProperty('--c-text-sb', d.sText);
+            
+            // ★影用の変数（ここで初めて計算してセットする）
+            root.style.setProperty('--c-main-light-shadow', d.lColorL + "4D");
+          root.style.setProperty('--c-main-light-bg', hexToRgba(d.lColorL, 0.1));
+          
+      const vtlText = d["VtL"] ? d["VtL"] : "結果を表示";
+            showBtn.innerHTML = `${vtlText}<span class="showBtn-hint"></span>`;
+          }
+      
+    } else {
+        // --- ★リセット機構：全てのプロパティを削除してデフォルトに戻す ---
+        root.style.removeProperty('--c-main-light');
+        root.style.removeProperty('--c-main-dark');
+      root.style.removeProperty('--c-main-darker');
+      root.style.removeProperty('--c-main-gra');
+      root.style.removeProperty('--c-main-waku');
+        root.style.removeProperty('--c-sub-hatena');
+        root.style.removeProperty('--c-sub-pd');
+      root.style.removeProperty('--c-sub-line');
+        root.style.removeProperty('--c-text-liver');
+        root.style.removeProperty('--c-text-sb');
+      root.style.removeProperty('--c-text-gra');
+        root.style.removeProperty('--c-main-light-shadow'); 
+      root.style.removeProperty('--c-main-light-bg');
+        if (showBtn) {
+        showBtn.innerHTML = `結果を表示<span class="showBtn-hint"></span>`;
+    }
+    }
+
+    // --- 3. 入力欄・サジェストのリセット ---
+    if (!input.disabled) {
+        input.placeholder = "ライバー名を選択・入力...";
+    }
+    
+    if (suggContainer) suggContainer.style.display = 'none';
+    updateCount();
+}
+// addLiver: ライバー選択時に実行
+function addLiver(name) {
+    if (!selectedLivers.includes(name)) {
+        selectedLivers.push(name);
+        updateUI(); 
+        input.value = '';
+        // スマホなどで入力欄からフォーカスを外す場合は以下を追加
+        // input.blur();
+    }
+}
+
+function setSearchMode(mode) {
+    searchMode = mode;
+    // ボタンの見た目を更新
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
+    // カウントをリアルタイムで更新
+    updateCount();
+}
+// --- ボタン生成 ---
+function createButtons(list, containerId, selectedSet) {
+    const container = document.getElementById(containerId);
+    list.forEach(item => {
+        const btn = document.createElement("div");
+        btn.textContent = item;
+        btn.className = "toggle";
+        btn.onclick = () => {
+            if (selectedSet.has(item)) {
+                selectedSet.delete(item);
+                btn.classList.remove("active");
+            } else {
+                selectedSet.add(item);
+                btn.classList.add("active");
+            }
+            updateCount();
+            if (containerId === "featureGrid") updateRelevanceButton();
+        };
+        container.appendChild(btn);
+    });
+}
+
+// --- カウント更新 ---
+function updateCount() {
+    const results = filterSongs();
+    const countTop = document.getElementById("countTop");
+    if (countTop) countTop.innerHTML = `RESULT: <span class="count-num">${results.length}</span> SONGS FOUND`;
+}
+
+function filterSongs() {
+    return allSongs.filter(song => {
+        // ライバー絞り込み
+        if (selectedLivers.length > 0) {
+            const singers = song["歌唱"] ? song["歌唱"].split(/[、,]+/).map(s => s.trim()) : [];
+            const isPresent = (sel) => singers.includes(sel);
+            const matchAll = selectedLivers.every(isPresent); // 選択した人が全員いる
+            const matchAny = selectedLivers.some(isPresent);  // 選択した人のうち誰か一人がいる
+            const isExact  = singers.length === selectedLivers.length && matchAll; // 人数もメンバーも一致
+
+            if (searchMode === 'exact') {
+                if (!isExact) return false;
+            } else if (searchMode === 'or') {
+                if (!matchAny) return false;
+            } else {
+                // デフォルト：and検索
+                if (!matchAll) return false;
+            }
+        }
+      
+      const isExternal = song["外部"] === "TRUE";
+        const isCover = song["箱内カバー"] === "TRUE";
+      
+       // showExternalがfalse（スイッチOFF）のとき、外部曲なら除外
+        if (!showExternal && isExternal) return false;
+        // showCoverがfalse（スイッチOFF）のとき、カバー曲なら除外
+        if (!showCover && isCover) return false;
+      
+        // 3. ユニット形態（歌唱ライバーグループ）の絞り込み (OR検索)
+        const songUnitStr = song["男女"] || "";
+        const songUnitArray = songUnitStr.split(/[、,]+/).map(u => u.trim()).filter(u => u !== "");
+
+        if (songUnitArray.length === 0) return false;
+      
+        if (selectedUnits.size > 0) {
+            const isMatched = songUnitArray.some(u => selectedUnits.has(u));
+            if (!isMatched) return false;
+        }
+        // --- 楽曲情報の絞り込み（一括判定） ---
+        for (let t of selectedMedia) {
+            // 列名がそのままタグ名と一致しているので、シンプルにTRUE判定
+            if (song[t] !== "TRUE") return false;
+        }
+   
+        for (let f of selectedFeatures) { if ((parseInt(song[f]) || 0) < 1) return false; }
+        return true;
+    });
+}
+
+function updateRelevanceButton() {
+    const relevanceBtn = document.querySelector('.sortBtn[data-sort="relevance"]');
+    if (selectedFeatures.size === 0) {
+        relevanceBtn.classList.add("disabled");
+        if (currentSort === "relevance") switchSort("random");
+    } else {
+        relevanceBtn.classList.remove("disabled");
+    }
+}
+
+function switchSort(type) {
+    currentSort = type;
+    document.querySelectorAll(".sortBtn").forEach(b => b.classList.toggle("active", b.dataset.sort === type));
+}
+
+// --- 表示実行 ---
+document.getElementById("showBtn").onclick = () => {
+    cardsContainer.innerHTML = "";
+    let results = filterSongs();
+
+    if (currentSort === "random") {
+        results.sort(() => Math.random() - 0.5);
+    } 
+    else if (currentSort === "date") {
+        results.sort((a, b) => new Date(b["公開日"]) - new Date(a["公開日"]));
+    } 
+    else if (currentSort === "relevance") {
+        results.sort((a, b) => {
+            const sumA = [...selectedFeatures].reduce((s, f) => s + (parseInt(a[f]) || 0), 0);
+            const sumB = [...selectedFeatures].reduce((s, f) => s + (parseInt(b[f]) || 0), 0);
+            return sumB - sumA;
+        });
+    }
+
+    results.forEach(r => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const thumbUrl = r["サムネ用リンク"] ? `https://img.youtube.com/vi/${r["サムネ用リンク"].match(/(?:v=|\/)([0-9A-Za-z_-]{11})/)?.[1]}/hqdefault.jpg` : "";
+        
+      const fullSingers = r["ユニット"] ? `${r["ユニット"]}（${r["歌唱"]}）` : r["歌唱"];
+        const isLong = fullSingers.length > 110;
+        const shortSingers = isLong ? fullSingers.substring(0, 110) + "..." : fullSingers;
+      
+        card.innerHTML = `
+            ${thumbUrl ? `<a href="${r["サムネ用リンク"]}" target="_blank"><div class="thumb"><img src="${thumbUrl}"></div></a>` : ""}
+            <div class="title">${r["曲名"]}</div>
+            <div class="meta">
+                <div class="singers-area" 
+                ${isLong ? `onclick="const isOpen = this.innerText.includes('${fullSingers}'); this.innerText = isOpen ? '歌唱：${shortSingers}' : '歌唱：${fullSingers}';"` : ""}>
+                    歌唱：${shortSingers}</div>
+                ${r["歌唱2"] ? `<div>${r["歌唱2"]}</div>` : ""}
+                ${r["歌唱3"] ? `<div>${r["歌唱3"]}</div>` : ""}
+
+                ${r["備考"] ? `<div class="remarks-start">${r["備考"]}</div>` : ""}
+                
+                 ${r["備考2"] ? `<div>${r["備考2"]}</div>` : ""}
+                  ${r["備考3"] ? `<div>${r["備考3"]}</div>` : ""}
+                  ${r["備考4"] ? `<div>${r["備考4"]}</div>` : ""}
+                ${r["公開日"] ? `<div class="remarks-start">公開日：${r["公開日"]}</div>` : ""}
+            </div>
+            
+            <div class="links">
+                ${r["MVリンク"] ? `<a href="${r["MVリンク"]}" target="_blank">${r["箱内カバー"] === "TRUE" ? "カバー動画" : "公式MV"}</a>` : ""}
+                ${r["3Dリンク"] ? `<a href="${r["3Dリンク"]}" target="_blank">3D動画</a>` : ""}
+                ${r["3Dリンク2"] ? `<a href="${r["3Dリンク2"]}" target="_blank">3D動画</a>` : ""}
+                ${r["フル尺リンク"] ? `<a href="${r["フル尺リンク"]}" target="_blank">FULL</a>` : ""}
+                ${r["振付リンク"] ? `<a href="${r["振付リンク"]}" target="_blank">振付動画</a>` : ""}
+                 ${r["振付リンク2"] ? `<a href="${r["振付リンク2"]}" target="_blank">振付動画</a>` : ""}
+                ${r["サブスクリンク"] ? `<a href="${r["サブスクリンク"]}" target="_blank">サブスク</a>` : ""}
+            </div>
+        `;
+        cardsContainer.appendChild(card);
+    });
+};
+
+// --- その他イベント ---
+document.querySelectorAll(".sortBtn").forEach(btn => {
+    btn.onclick = () => { if (!btn.classList.contains("disabled")) { switchSort(btn.dataset.sort); document.getElementById("showBtn").click(); } };
+});
+
+document.getElementById("resetBtn").onclick = () => {
+    // 1. 状態（データ）のリセット
+    selectedLivers = [];
+    selectedUnits.clear();
+    selectedMedia.clear();
+    selectedFeatures.clear();
+    showExternal = true;
+    showCover = false;
+    currentSort = "random";
+
+    // 2. 画面上の入力欄をクリア
+    input.value = "";
+
+    // 3. すべてのトグルボタンの「active」クラスを一度消す
+    document.querySelectorAll(".toggle").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    // 4. 「外部コラボを含める」だけ初期状態(active)に戻す
+    const optBtns = document.querySelectorAll("#optionButtons .toggle");
+    optBtns.forEach(btn => {
+        if (btn.textContent.includes("外部")) {
+            btn.classList.add("active");
+        }
+    });
+
+    // 5. 結果表示エリアとソートボタンのリセット
+    cardsContainer.innerHTML = "";
+    document.querySelectorAll(".sortBtn").forEach(b => {
+        b.classList.toggle("active", b.dataset.sort === "random");
+    });
+    
+    // 6. 印象関連度ボタンの無効化状態を更新
+    updateRelevanceButton();
+
+    // 7. 重要：UI更新（ここでサイトカラーがデフォルトに戻り、カウントも0になります）
+    updateUI(); 
+};
+input.addEventListener('focus', () => renderSuggestions(input.value));
+input.addEventListener('input', () => renderSuggestions(input.value));
+document.addEventListener('click', (e) => { if (!e.target.closest('.search-container')) suggContainer.style.display = 'none'; });
+
+initialize();
+  
+function hexToRgba(hex, alpha = 1) {
+    if (!hex) return `rgba(0,0,0,${alpha})`;
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+</script>
+</body>
+</html>
