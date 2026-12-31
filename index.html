@@ -1278,68 +1278,93 @@ card.appendChild(a);
     
     card.appendChild(title);
     
-   // meta情報
+// meta情報
 const meta = document.createElement("div");
 meta.className = "meta";
-    
+
+const LIMIT = 110;
+
+// 1. 歌唱テキストを分岐ごとに確定
+let singersText = "";
+let isStreamMeta = false;
+
 if (r.isStream) {
-  // コラボライバーの入力があるかチェック
+  isStreamMeta = true;
   const hasCollab = r["コラボライバー"] && r["コラボライバー"].trim() !== "";
   const collabText = hasCollab ? r["コラボライバー"].trim() : "";
-  
-  let singersHtml = "";
 
-  // 💡 甲斐田歌唱列が "TRUE" のとき
   if (r["甲斐田歌唱"] === "TRUE") {
-    if (hasCollab) {
-      singersHtml = `歌唱：甲斐田晴、${collabText}<br>`;
-    } else {
-      singersHtml = `歌唱：甲斐田晴<br>`; // コラボなしで本人だけ歌っている場合
-    }
-  } 
-  // 💡 甲斐田歌唱列が "FALSE" のとき（＝伴奏に徹している、またはコラボ相手のみ歌唱）
-  else {
-    if (hasCollab) {
-      singersHtml = `歌唱：${collabText}<br>`; // コラボライバーのみ表示
-    } else {
-      singersHtml = ""; // コラボもいない（インストなど）なら歌唱行は非表示
-    }
+    singersText = hasCollab ? `甲斐田晴、${collabText}` : "甲斐田晴";
+  } else if (hasCollab) {
+    singersText = collabText; // インスト等で空なら非表示
+  }
+} else {
+  singersText = (r["歌唱"] || "").trim();
+}
+
+// 2. 歌唱行（長い場合のみクリックで開閉）
+if (singersText) {
+  const singersEl = document.createElement("div");
+  singersEl.className = "singers-area";
+
+  const isLong = singersText.length > LIMIT;
+  const shortText = isLong ? `${singersText.slice(0, LIMIT)}...` : singersText;
+
+  singersEl.textContent = `歌唱：${shortText}`;
+
+  if (isLong) {
+    singersEl.dataset.full = singersText;
+    singersEl.dataset.short = shortText;
+    singersEl.dataset.expanded = "false";
+    singersEl.style.cursor = "pointer";
+
+    singersEl.addEventListener("click", () => {
+      const expanded = singersEl.dataset.expanded === "true";
+      const nextText = expanded ? singersEl.dataset.short : singersEl.dataset.full;
+      singersEl.textContent = `歌唱：${nextText}`;
+      singersEl.dataset.expanded = String(!expanded);
+    });
   }
 
+  meta.appendChild(singersEl);
+}
+
+// 3. 歌唱以外のメタ情報を追加
+const restEl = document.createElement("div");
+
+if (isStreamMeta) {
   const hasInstrumental = r["演奏"] && r["演奏"].trim() !== "";
   const instrumentalHtml = hasInstrumental ? `演奏：${r["演奏"].trim()}<br>` : "";
-  
-const hasOriginal = r["作詞"] && r["作詞"].trim() !== "";
+
+  const hasOriginal = r["作詞"] && r["作詞"].trim() !== "";
   const originalHtml = hasOriginal ? `原曲：${r["作詞"].trim()}<br>` : "";
 
-  meta.innerHTML = `
-    ${singersHtml}
+  restEl.innerHTML = `
     ${instrumentalHtml}
     ${originalHtml}配信日：${r["公開日"]}
   `;
 } else {
-const unitName = r["ユニット"].trim();
-const hasChorus = r["コーラス"] && r["コーラス"].trim() !== "";
+  const unitName = (r["ユニット"] || "").trim();
+  const hasChorus = r["コーラス"] && r["コーラス"].trim() !== "";
   const chorusHtml = hasChorus ? `コーラス：${r["コーラス"].trim()}<br>` : "";
-if(specialUnits.includes(unitName)){
-  // 特別ユニット（歌ってみたなど）
-  meta.innerHTML = `
-    歌唱：${r["歌唱"]}<br>
-    ${chorusHtml}
-    原曲：${r["作詞"].trim()}<br>
-    公開日：${r["公開日"]}
-  `;
-} else {
-  // 通常ユニット
-  meta.innerHTML = `
-    歌唱：${r["歌唱"]}<br>
-    作詞：${r["作詞"].trim()}<br>
-    作曲：${r["作曲"].trim()}<br>
-    編曲：${r["編曲"].trim()}<br>
-    公開日：${r["公開日"]}
-  `;
+
+  if (specialUnits.includes(unitName)) {
+    restEl.innerHTML = `
+      ${chorusHtml}
+      原曲：${(r["作詞"] || "").trim()}<br>
+      公開日：${r["公開日"]}
+    `;
+  } else {
+    restEl.innerHTML = `
+      作詞：${(r["作詞"] || "").trim()}<br>
+      作曲：${(r["作曲"] || "").trim()}<br>
+      編曲：${(r["編曲"] || "").trim()}<br>
+      公開日：${r["公開日"]}
+    `;
+  }
 }
-}
+
+meta.appendChild(restEl);
 card.appendChild(meta);
 
    if (r["説明"] && showDescription) {
